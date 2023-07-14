@@ -14,5 +14,5 @@ Mozilla 製品および公式サイトで用いる、日本語版オリジナル
 ### 作業手順など
 
 * [デスクトップ版製品の l10n ワークフロー](https://github.com/mozilla-japan/gecko-l10n/wiki/workflow)
-  * この gecko-l10n リポジトリーで作業し、[gecko-strings](https://hg.mozilla.org/l10n/gecko-strings) および [comm-l10n](https://hg.mozilla.org/projects/comm-l10n/file/tip/en-US) にコミット
+  * [gecko-strings](https://hg.mozilla.org/l10n/gecko-strings) および [comm-l10n/en-US](https://hg.mozilla.org/projects/comm-l10n/file/tip/en-US) の原文をもとに、この gecko-l10n リポジトリーで作業する。
 * [hg.mozilla.org 向け環境設定メモ](hg.mozilla.org) ※本家へのコミット権限が必要
