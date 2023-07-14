@@ -1,8 +1,7 @@
 ## Mozilla 製品の日本語ローカライズ
 
 Firefox や Thunderbird など、Mozilla 製品の日本語ローカライズリソースを管理するリポジトリの Wiki です。
-
-* [hg.mozilla.org 向け環境設定メモ](hg.mozilla.org)
+デスクトップ版の Firefox / Thunderbird はこのリポジトリーで作業し、その他のモバイル版製品やウェブサイトは [Pontoon](https://pontoon.mozilla.org/ja/) で作業します。
 
 ### 表記ガイドライン/用語集
 
@@ -11,3 +10,9 @@ Mozilla 製品および公式サイトで用いる、日本語版オリジナル
 * [L10N ガイドライン](https://github.com/mozilla-japan/translation/wiki/L10N-Guideline)
 * [表記ガイドライン](https://github.com/mozilla-japan/translation/wiki/Editorial-Guideline)
 * [Mozilla 用語集](https://github.com/mozilla-japan/translation/wiki/Mozilla-L10N-Glossary)
+
+### 作業手順など
+
+* [デスクトップ版製品の l10n ワークフロー](https://github.com/mozilla-japan/gecko-l10n/wiki/workflow)
+  * この gecko-l10n リポジトリーで作業し、[gecko-strings](https://hg.mozilla.org/l10n/gecko-strings) および [comm-l10n](https://hg.mozilla.org/projects/comm-l10n/file/tip/en-US) にコミット
+* [hg.mozilla.org 向け環境設定メモ](hg.mozilla.org) ※本家へのコミット権限が必要
