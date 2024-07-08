@@ -63,6 +63,7 @@
 
 6. 完了です。各ソースの差分を確認し、gecko-l10n のリソースを更新した上で作業してください。
 ```
+> git checkout master
 > git fetch upstream
 > git merge upstream/master
 > git checkout -b [working_branch]
