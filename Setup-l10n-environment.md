@@ -47,8 +47,26 @@
 3. この作業用のリポジトリーをご自分の Github アカウントにフォークしてください。 [*4](#脚注)
   - [gecko-l10n](https://github.com/mozilla-japan/gecko-l10n)
 
-4. 完了です。各ソースの差分を確認し、gecko-l10n のリソースを更新した上で作業してください。
+4. gecko-l10n をローカルの `/mozl10n/lot-conv` の下にクローンします。
+```
+> cd lot-conv
+> git clone https://github.com/[your-account]/gecko-l10n.git
+```
 
+5. リモートのフォーク元を `upstream` としてセットしておきます。(最初のみ)
+```
+> cd gecko-l10n
+> git remote add upstream https://github.com/mozilla-japan/gecko-l10n.git
+> git fetch upstream
+> git rebase upstream/master
+```
+
+6. 完了です。各ソースの差分を確認し、gecko-l10n のリソースを更新した上で作業してください。
+```
+> git fetch upstream
+> git merge upstream/master
+> git checkout -b [working_branch]
+```
 
 ### 脚注
 
