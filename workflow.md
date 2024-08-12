@@ -1,7 +1,7 @@
-現在、日本語版のデスクトップ製品は [Pontoon](https://pontoon.mozilla.org/ja/)ではなく、hg.mozilla.org への手動コミットによってリソースを更新している。
+現在、日本語版のデスクトップ製品は [Pontoon](https://pontoon.mozilla.org/ja/)ではなく、[firefox-l10n](https://github.com/mozilla-l10n/firefox-l10n) 等へのプルリクエストによってリソースを更新している。
 1. en-US との差分を確認し、gecko-l10n リポジトリーの ja / ja-JP-mac 共通リソースを更新
-2. [lot](https://github.com/mozilla-japan/lot) でコンバートして ja, ja-JP-mac それぞれのリソースを生成
-3. hg.mozilla.org にコミット
+2. [lot-conv.py](https://github.com/marsf/lot-conv) でコンバートして ja, ja-JP-mac それぞれのリソースを生成
+3. firefox-l10n / thunderbird-l10n にプルリクエスト
 
 ## 1. 作業対象のリポジトリー
 
@@ -10,65 +10,70 @@
   - バージョンが上がると、旧 Release バージョンの不要になった分が削除される。
 
 ### Firefox, Toolkit, Devtools 他
-- https://hg.mozilla.org/l10n/gecko-strings 
+- https://github.com/mozilla-l10n/firefox-l10n-source
 - /browser, /dom, /toolkit, /devtools, /netwerk, ...
 
-### Thunderbird / SeaMonkey
-- https://hg.mozilla.org/projects/comm-l10n/file/tip/en-US 
-- /mail, /calendar, /chat, /suite
+### Thunderbird
+- https://github.com/thunderbird/thunderbird-l10n-source
+- /mail, /calendar, /chat
+
+### SeaMonkey
+- https://gitlab.com/seamonkey-project/seamonkey-central-l10n/-/tree/main/en-US/suite (GitLab)
+- /suite
 
 ## 2. 更新作業
 
-- compare-locales 等で対象バージョンの差分を確認し、リソースを更新、翻訳する。
-- 対象リポジトリーが異なるため、gecko-strings 向けと comm-l10n 向けを分けること。
-- 対象はファイル単位またはディレクトリー単位で作業する。
-- en-US のバグ単位ではなく、ファイルの最新のリビジョンを対象とする。
+- [compare-locales](https://github.com/mozilla/compare-locales) や `git diff` 等で対象バージョンの差分を確認し、リソースを更新、翻訳する。
+- 反映先のリポジトリーが異なるため、Firefox/Toolkit/Devtools と Thunderbird の更新を分けること。
+- 作業対象は en-US のバグ単位ではなく、作業時点の最新リビジョンを基準としてファイル単位またはディレクトリー単位で更新する。
 
 ## 3. gecko-l10n へのコミット
 
-- 2022 年 11 月現在、約 4 週間サイクルでバージョンが上がるため、月に 2 回程度の更新を推奨する。
-- 作業内容と対象リビジョンを [ja.gecko.status](https://github.com/mozilla-japan/gecko-l10n/blob/master/ja.gecko.status) に追記する。
+- 2024 年 8 月現在、約 4 週間サイクルでバージョンが上がるため、月に 2 回程度の更新を推奨する。
+- 作業内容と対象リビジョンを [ja.fxtb.status](https://github.com/mozilla-japan/gecko-l10n/blob/master/ja.fxtb.status) に追記する。
 - コミットログは、Beta 以降のバージョンを対象として記述する。
-  - 例： `108.0+: sync browser, devtools with en-US rev:9999:12345678abcd (2018-02-30)`
-  - Beta 108.0 以降ということで、「+」を付ける。
-  - 日付部分は [gecko-strings の pushlog date](https://hg.mozilla.org/l10n/gecko-strings/pushloghtml)。
+  - 例： `129.0+: sync browser, devtools with en-US rev:1234abcd (2024-07-05)`
+  - バージョン部分は Beta 129.0 以降 (Nightly 130.0 を含む) ということで、「+」を付ける。
+  - 日付部分は firefox-l10n-source 等ソースの [commit date](https://github.com/mozilla-l10n/firefox-l10n-source/commits/main/)。
 
 ## 4. プルリクエスト
 
-- 更新作業はプルリクエスト制とし、できるだけレビュー受ける。
-- プルリクエスト単位でレビュー完了後、hg.mozilla.org に反映させる。
+- 更新作業は gecko-l10n へのプルリクエスト制とし、できるだけレビュー受ける。
+- compare-locales や lot-proof.py でエラーが無いかチェックする。
 
-## 5. hg.mozilla.org へのコミット
+## 5. 本家 l10n へのプルリクエスト
 
-### Firefox、他
+gecko-l10n でのレビュー・マージ完了後、[lot-conv.py](https://github.com/marsf/lot-conv) で ja / ja-JP-mac にコンバートしたものを、レビュアー (`@marsf`) が本家 l10n リポジトリー (firefox-l10n, thunderbird-l10n) にプルリクエストする。
 
-- lot で ja / ja-JP-mac にコンバートしたものを、@marsf が以下のリポジトリーにコミットする。(hg.mozilla.org へのコミット権限が必要)
-  - https://hg.mozilla.org/l10n-central/ja/
-  - https://hg.mozilla.org/l10n-central/ja-JP-mac/
+### Firefox / Toolkit / Devtools 他
 
-### Thunderbird / SeaMonkey 
+- https://github.com/mozilla-l10n/firefox-l10n/
 
-- lot で ja / ja-JP-mac にコンバートしたものを、以下の ja / ja-JP-mac との差分パッチを作成する。
-  - https://hg.mozilla.org/projects/comm-l10n/file/tip/ja
-  - https://hg.mozilla.org/projects/comm-l10n/file/tip/ja-JP-mac
-- 作成したパッチを zip 圧縮して [comm-l10n/ja updates (issue #360)](https://github.com/mozilla-japan/gecko-l10n/issues/360) にコメント投稿する。
-  - Thunderbird チームのリリース担当 Rob さん (@jfx2006) がパッチを拾って comm-l10n/ja に適用する。
+### Thunderbird
 
-## 6. hg.mozilla.org からのフォールバック
+- https://github.com/thunderbird/thunderbird-l10n
 
-- l10n-central/ja から gecko-l10n へのフォールバック適用はプルリクエスト不要。直接コミットして同期する。
-- comm-l10n/ja から gecko-l10n へのフォールバック適用も同様。以下のコマンドで取得できる。
-  - `hg log -I ja`
-  - `hg diff -c [rev]`
+### SeaMonkey
+
+- https://gitlab.com/seamonkey-project/seamonkey-central-l10n
+
+## 6. 本家 l10n リポジトリーからのフォールバック
+
+- 本家 *-l10n/ja から gecko-l10n へのフォールバック適用はプルリクエスト不要。直接コミットして同期する。
+  - `git log -- ja`
+  - `git diff -r [rev]`
 - コミット単位、コミットログもそのままコピーする。
   - part 1, 2 ... と分かれているものは、一つのコミットにまとめても良い。
-- ja / ja-JP-mac の用語使い分けのためのフィルターの適用忘れに注意する。
+- ja / ja-JP-mac の用語使い分けのためのフィルター (```@@Word@@```) の適用忘れに注意する。
 - [spellcheck](https://github.com/mozilla-japan/gecko-l10n/tree/master/ja/extensions/spellcheck/hunspell) 辞書 ([en-US](https://hg.mozilla.org/mozilla-central/file/tip/extensions/spellcheck/locales/en-US/hunspell/)) も時々更新する。
 
 ## メモ
 
-- クロスチャンネル対応のワークフロー構築 ([issue #84](https://github.com/mozilla-japan/gecko-l10n/issues/84)) より
-  - Fluent (=L20n) に lot が対応していない (Rewrite lot https://github.com/mozilla-japan/lot/issues/5)
+- ~クロスチャンネル対応のワークフロー構築 ([issue #84](https://github.com/mozilla-japan/gecko-l10n/issues/84))~ より
+  - ~Fluent (=L20n) に lot が対応していない (Rewrite lot https://github.com/mozilla-japan/lot/issues/5)~
   - 本家で ja/ja-JP-mac を統合する動きがある。ja-JP-mac は Fluent 内部で ja-JP-macos として特例扱いになった。 ([Bug 1450656](https://bugzilla.mozilla.org/show_bug.cgi?id=1450656) 参照)。
-- 2022 年 11 月に Thunderbird/SeaMonkey のリソースが gecko-strings から comm-l10n に移行した。Gecko バージョン 108.0 から。
+- ~2022 年 11 月に Thunderbird/SeaMonkey のリソースが gecko-strings から comm-l10n に移行した。Gecko バージョン 108.0 から。~
 - lot を使わずに ja / ja-JP-mac に対応することを検討中。([issue #344](https://github.com/mozilla-japan/gecko-l10n/issues/344))
+- 2024 年 7 月にすべてのリソースが hg.m.o から Github のリポジトリーへ移行した。Gecko バージョン 129.0 から。
+  - l10n-central から firefox-l10n 移行への対応 ([issue #436](https://github.com/mozilla-japan/gecko-l10n/issues/436))
+  - 移行に伴い、コンバートを旧 [lot](https://github.com/mozilla-japan/lot/) から [lot-conv.py / lot-proof.py](https://github.com/marsf/lot-conv) に切り替えた。
