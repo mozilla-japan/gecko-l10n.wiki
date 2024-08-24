@@ -18,6 +18,7 @@ Mozilla 製品および公式サイトで用いる、日本語版オリジナル
 * [デスクトップ版製品の l10n ワークフロー](https://github.com/mozilla-japan/gecko-l10n/wiki/workflow)
   * [firefox-l10n-source](https://github.com/mozilla-l10n/firefox-l10n-source) および [thunderbird-l10n-source](https://github.com/thunderbird/thunderbird-l10n-source) の原文をもとに、この gecko-l10n リポジトリーで作業する。
   * このリポジトリーのソースから ja / ja-JP-mac に変換し、本家にプルリクエストする。
+* [compare-locales の使い方](https://github.com/mozilla-japan/gecko-l10n/wiki/compare%E2%80%90locales)
 
 ## 日本語ローカライズへの参加
 
