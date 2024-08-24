@@ -1,6 +1,6 @@
 # L10n 作業環境のセットアップ
 
-2024 年 7 月現在、Gecko ver 129.0 以降の作業環境について。
+2024 年 8 月現在、Gecko ver 129.0 以降の作業環境について。
 
 ## 必要なもの
 
@@ -24,7 +24,7 @@
   |
   |- /thunderbird-l10n-source (clone)
   |
-  |- /comm-l10n (clone)
+  |- /seamonkey-central-l10n (clone, gitlab)
      |- /en-US/suite
 ```
 
@@ -38,13 +38,12 @@
   - [lot-conv](https://github.com/marsf/lot-conv) : ja/ja-JP-mac への変換スクリプト
   - [firefox-l10n-source](https://github.com/mozilla-l10n/firefox-l10n-source) : Firefox および共通モジュールの l10n ソース
   - [thunderbird-l10n-source](https://github.com/thunderbird/thunderbird-l10n-source) : Thunderbird の l10n ソース
-  - (任意) [comm-l10n](https://hg.mozilla.org/projects/comm-l10n) : SeaMonkey の l10n ソース [*3](#脚注)
+  - (任意) [seamonkey-central-l10n](https://gitlab.com/seamonkey-project/seamonkey-central-l10n) : SeaMonkey の l10n ソース [*3](#脚注)
 ```
 > git clone https://github.com/[gh-account]/[repo].git
 ```
 
-
-3. この作業用のリポジトリーをご自分の Github アカウントにフォークしてください。 [*4](#脚注)
+3. 作業用に、この gecko-l10n リポジトリーをご自分の Github アカウントにフォークしてください。 [*4](#脚注)
   - [gecko-l10n](https://github.com/mozilla-japan/gecko-l10n)
 
 4. gecko-l10n をローカルの `/mozl10n/lot-conv` の下にクローンします。
@@ -71,16 +70,13 @@
 
 ### 脚注
 
-*1: pip でインストールします: 
+*1: pip (Python package manager) でインストールします: 
 ```
 > pip install compare-locales
 ```
 
 *2: 参照: [Gihub リポジトリーをクローンする](https://docs.github.com/ja/repositories/creating-and-managing-repositories/cloning-a-repository)
 
-*3: Thunderbird/SeaMonkey の全 l10n ソースを含む mercurial のリポジトリーです:
-```
-> hg clone https://hg.mozilla.org/projects/comm-l10n
-```
+*3: SeaMonkey の en-US および他の言語の l10n ソースをすべて含む GitLab のリポジトリーです。
 
 *4: 参照: [Gihub リポジトリーをフォークする](https://docs.github.com/ja/pull-requests/collaborating-with-pull-requests/working-with-forks/fork-a-repo?tool=webui)
