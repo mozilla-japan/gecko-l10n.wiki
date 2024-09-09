@@ -9,7 +9,6 @@
 - [git](https://git-scm.com/)
 - [python](https://www.python.org/) 3.10 以降
 - [compare-locales](https://pypi.org/project/compare-locales/) (Python パッケージ) [*1](#脚注)
-- [mercurial](https://www.mercurial-scm.org/) (任意)
 - お好みのテキストエディタ―
 
 ## ディレクトリー構成
@@ -28,23 +27,23 @@
      |- /en-US/suite
 ```
 
-1. まず、上記の作業用ディレクトリーを作成します。(ここでは `mozl10n`) 
+1. まず、作業用のルートディレクトリーを作成します。(ここでは `mozl10n`) 
 ```
 > mkdir mozl10n
 > cd mozl10n
 ```
 
 2. 以下の各ソースのリポジトリーをクローンしてください。[*2](#脚注)
-  - [lot-conv](https://github.com/marsf/lot-conv) : ja/ja-JP-mac への変換スクリプト
-  - [firefox-l10n-source](https://github.com/mozilla-l10n/firefox-l10n-source) : Firefox および共通モジュールの l10n ソース
-  - [thunderbird-l10n-source](https://github.com/thunderbird/thunderbird-l10n-source) : Thunderbird の l10n ソース
-  - (任意) [seamonkey-central-l10n](https://gitlab.com/seamonkey-project/seamonkey-central-l10n) : SeaMonkey の l10n ソース [*3](#脚注)
+  - [marsf/lot-conv](https://github.com/marsf/lot-conv) : ja/ja-JP-mac への変換スクリプト
+  - [mozilla-l10n/firefox-l10n-source](https://github.com/mozilla-l10n/firefox-l10n-source) : Firefox および共通モジュールの l10n ソース
+  - [thunderbird/thunderbird-l10n-source](https://github.com/thunderbird/thunderbird-l10n-source) : Thunderbird の l10n ソース
+  - (任意) [seamonkey-project/seamonkey-central-l10n](https://gitlab.com/seamonkey-project/seamonkey-central-l10n) : SeaMonkey の l10n ソース [*3](#脚注)
 ```
 > git clone https://github.com/[gh-account]/[repo].git
 ```
 
-3. 作業用に、この gecko-l10n リポジトリーをご自分の Github アカウントにフォークしてください。 [*4](#脚注)
-  - [gecko-l10n](https://github.com/mozilla-japan/gecko-l10n)
+3. 作業用に、この mozilla-japan/gecko-l10n リポジトリーをご自分の Github アカウントにフォークしてください。 [*4](#脚注)
+  - [mozilla-japan/gecko-l10n](https://github.com/mozilla-japan/gecko-l10n)
 
 4. gecko-l10n をローカルの `/mozl10n/lot-conv` の下にクローンします。
 ```
