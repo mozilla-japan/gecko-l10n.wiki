@@ -24,12 +24,13 @@
 ## 2. 更新作業
 
 - [compare-locales](https://github.com/mozilla/compare-locales) や `git diff` 等で対象バージョンの差分を確認し、リソースを更新、翻訳する。
+  - `git diff -r [rev] --merge-base`
 - 反映先のリポジトリーが異なるため、Firefox/Toolkit/Devtools と Thunderbird の更新を分けること。
 - 作業対象は en-US のバグ単位ではなく、作業時点の最新リビジョンを基準としてファイル単位またはディレクトリー単位で更新する。
 
 ## 3. gecko-l10n へのコミット
 
-- 2024 年 8 月現在、約 4 週間サイクルでバージョンが上がるため、月に 2 回程度の更新を推奨する。
+- 2026 年 8 月現在、約 2 週間サイクルでバージョンが上がるため、2 週間に 1 回以上の更新を推奨する。
 - 作業内容と対象リビジョンを [ja.fxtb.status](https://github.com/mozilla-japan/gecko-l10n/blob/master/ja.fxtb.status) に追記する。
 - コミットログは、Beta 以降のバージョンを対象として記述する。
   - 例： `129.0+: sync browser, devtools with en-US rev:1234abcd (2024-07-05)`
@@ -38,12 +39,12 @@
 
 ## 4. プルリクエスト
 
-- 更新作業は gecko-l10n へのプルリクエスト制とし、できるだけレビュー受ける。
+- 更新作業は gecko-l10n への Pull request 制とし、できるだけレビュー受ける。
 - compare-locales や lot-proof.py でエラーが無いかチェックする。
 
 ## 5. 本家 l10n へのプルリクエスト
 
-gecko-l10n でのレビュー・マージ完了後、[lot-conv.py](https://github.com/marsf/lot-conv) で ja / ja-JP-mac にコンバートしたものを、レビュアー (`@marsf`) が本家 l10n リポジトリー (firefox-l10n, thunderbird-l10n) にプルリクエストする。
+gecko-l10n でのレビュー・マージ完了後、[lot-conv.py](https://github.com/marsf/lot-conv) で ja / ja-JP-mac にコンバートしたものを、レビュアー (`@marsf`) が本家 l10n リポジトリー (firefox-l10n, thunderbird-l10n) に Pull request する。
 
 ### Firefox / Toolkit / Devtools 他
 
@@ -62,7 +63,7 @@ gecko-l10n でのレビュー・マージ完了後、[lot-conv.py](https://githu
 - 本家 *-l10n/ja から gecko-l10n へのフォールバック適用はプルリクエスト不要。直接コミットして同期する。
   - `git log -- ja`
   - `git diff -r [rev]`
-- コミット単位、コミットログもそのままコピーする。
+- フォールバックのコミットログは、`fallback-mozilla:` または `fallback-thunderbird:` に続けて元のコミットログをコピーする。
   - part 1, 2 ... と分かれているものは、一つのコミットにまとめても良い。
 - ja / ja-JP-mac の用語使い分けのためのフィルター (```@@Word@@```) の適用忘れに注意する。
 - [spellcheck](https://github.com/mozilla-japan/gecko-l10n/tree/master/ja/extensions/spellcheck/hunspell) 辞書 ([en-US](https://hg.mozilla.org/mozilla-central/file/tip/extensions/spellcheck/locales/en-US/hunspell/)) も時々更新する。
